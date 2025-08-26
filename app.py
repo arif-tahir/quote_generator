@@ -1,34 +1,26 @@
 import streamlit as st
+import random
 
-st.set_page_config(page_title="Simple Calculator", page_icon="🧮")
+# List of sample quotes
+QUOTES = [
+    "The best way to get started is to quit talking and begin doing. – Walt Disney",
+    "Don’t let yesterday take up too much of today. – Will Rogers",
+    "It’s not whether you get knocked down, it’s whether you get up. – Vince Lombardi",
+    "If you are working on something exciting, it will keep you motivated. – Steve Jobs",
+    "Success is not in what you have, but who you are. – Bo Bennett",
+    "The harder you work for something, the greater you’ll feel when you achieve it.",
+    "Dream bigger. Do bigger.",
+    "Don’t stop when you’re tired. Stop when you’re done.",
+    "Great things never come from comfort zones.",
+    "Push yourself, because no one else is going to do it for you."
+]
 
-st.title("🧮 Simple Calculator")
+# Streamlit app layout
+st.set_page_config(page_title="Random Quote Generator", page_icon="💡", layout="centered")
 
-# Input fields
-num1 = st.number_input("Enter first number", value=0.0, format="%.2f")
-num2 = st.number_input("Enter second number", value=0.0, format="%.2f")
+st.title("💡 Random Quote Generator")
+st.write("Click the button below to get an inspiring random quote!")
 
-# Operation selection
-operation = st.selectbox(
-    "Choose operation",
-    ("Addition", "Subtraction", "Multiplication", "Division")
-)
-
-# Calculate result
-result = None
-if st.button("Calculate"):
-    if operation == "Addition":
-        result = num1 + num2
-    elif operation == "Subtraction":
-        result = num1 - num2
-    elif operation == "Multiplication":
-        result = num1 * num2
-    elif operation == "Division":
-        if num2 != 0:
-            result = num1 / num2
-        else:
-            st.error("Error: Division by zero is not allowed.")
-
-# Show result
-if result is not None:
-    st.success(f"Result: {result}")
+if st.button("✨ Generate Quote"):
+    quote = random.choice(QUOTES)
+    st.success(quote)
